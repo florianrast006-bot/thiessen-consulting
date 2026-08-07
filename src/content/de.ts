@@ -28,6 +28,7 @@ const de: Dictionary = {
     legalLinks: [
       { label: "Impressum", href: "/imprint" },
       { label: "Datenschutz", href: "/privacy" },
+      { label: "KI-Transparenz", href: "/ai-disclosure" },
     ],
     rights: "Thiessen Consulting. Alle Rechte vorbehalten.",
   },
@@ -170,8 +171,8 @@ const de: Dictionary = {
         task:
           "Maschinenaufstellung, Arbeitsabläufe, Absaugung, Energieversorgung, Sicherheitsanforderungen und praktische Nutzbarkeit im Zusammenspiel planen.",
         benefit: "Eine Werkstatt, die vom ersten Tag an sicher und effizient betrieben werden kann.",
-        image: "/images/craft/bar-cabinet-1.jpg",
-        imageAlt: "Freistehender Bar- und Stauraumschrank als Beispiel geplanter Werkstatt- und Möbelfunktion",
+        image: "pattern:grid",
+        imageAlt: "Technische Grafik: Werkstatt- und Maschinenlayout",
       },
       {
         slug: "produktions-prozessoptimierung",
@@ -180,8 +181,8 @@ const de: Dictionary = {
         task:
           "Materialfluss, Arbeitsvorbereitung, Maschinennutzung, Verantwortlichkeiten und Qualitätssicherung im Bestand betrachten.",
         benefit: "Klarere Abläufe, weniger Reibungsverluste, nachvollziehbare Verantwortlichkeiten.",
-        image: "/images/craft/bar-cabinet-room.jpg",
-        imageAlt: "Raumsituation mit maßgefertigtem Funktionsmöbel als Beispiel strukturierter Produktionsplanung",
+        image: "pattern:flow",
+        imageAlt: "Technische Grafik: Materialfluss und Prozessschritte",
       },
       {
         slug: "training-qualifizierung",
@@ -191,8 +192,8 @@ const de: Dictionary = {
         task:
           "Mögliche Themen: Maschinenbedienung, Arbeitssicherheit, Möbelbau, CAD, CNC, Oberflächenbearbeitung und Produktionsorganisation.",
         benefit: "Wissen, das im Arbeitsalltag direkt angewendet werden kann.",
-        image: "/images/craft/bookcase-oak-beam.jpg",
-        imageAlt: "Wohnbereich mit eingebautem Regal als Beispiel praktischer Ausführungsqualität",
+        image: "pattern:network",
+        imageAlt: "Technische Grafik: Wissenstransfer von Trainer zu Team",
       },
       {
         slug: "curricula-technische-standards",
@@ -202,8 +203,8 @@ const de: Dictionary = {
         task:
           "Inhalte technisch fundiert, verständlich und im jeweiligen Umfeld praktisch einsetzbar aufbereiten.",
         benefit: "Dokumentierte Standards, die Qualität auch ohne ständige Vor-Ort-Begleitung sichern.",
-        image: "/images/craft/kitchen-counter-detail.jpg",
-        imageAlt: "Detail einer Eichenarbeitsplatte als Beispiel dokumentierter Ausführungsstandards",
+        image: "pattern:document",
+        imageAlt: "Technische Grafik: Curriculum- und Standarddokumentation",
       },
       {
         slug: "cad-cam-cnc",
@@ -544,6 +545,7 @@ const de: Dictionary = {
   legal: {
     imprint: { title: "Impressum" },
     privacy: { title: "Datenschutzerklärung" },
+    aiDisclosure: { title: "KI-Transparenz" },
   },
   notFound: {
     title: "Seite nicht gefunden",

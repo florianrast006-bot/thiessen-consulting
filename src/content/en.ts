@@ -27,6 +27,7 @@ const en: Dictionary = {
     legalLinks: [
       { label: "Legal Notice", href: "/imprint" },
       { label: "Privacy Policy", href: "/privacy" },
+      { label: "AI Disclosure", href: "/ai-disclosure" },
     ],
     rights: "Thiessen Consulting. All rights reserved.",
   },
@@ -147,8 +148,8 @@ const en: Dictionary = {
         summary: "Planning, fitting out and commissioning of workshops.",
         task: "Bringing machine layout, workflows, dust extraction, power supply, safety requirements and practical usability together.",
         benefit: "A workshop that can be operated safely and efficiently from day one.",
-        image: "/images/craft/bar-cabinet-1.jpg",
-        imageAlt: "Freestanding bar and storage cabinet as an example of planned workshop and furniture function",
+        image: "pattern:grid",
+        imageAlt: "Technical graphic: workshop and machine layout",
       },
       {
         slug: "production-process-optimisation",
@@ -156,8 +157,8 @@ const en: Dictionary = {
         summary: "Analysis of existing workflows and development of more efficient production processes.",
         task: "Reviewing material flow, work preparation, machine utilisation, responsibilities and quality assurance.",
         benefit: "Clearer workflows, less friction, traceable responsibilities.",
-        image: "/images/craft/bar-cabinet-room.jpg",
-        imageAlt: "Room setting with a custom functional furniture piece as an example of structured production planning",
+        image: "pattern:flow",
+        imageAlt: "Technical graphic: material flow and process steps",
       },
       {
         slug: "training-qualification",
@@ -165,8 +166,8 @@ const en: Dictionary = {
         summary: "Development and delivery of practical training for skilled workers, trainers, companies and vocational training centres.",
         task: "Topics may include machine operation, occupational safety, furniture making, CAD, CNC, surface finishing and production organisation.",
         benefit: "Knowledge that can be applied directly in day-to-day work.",
-        image: "/images/craft/bookcase-oak-beam.jpg",
-        imageAlt: "Living area with built-in shelving as an example of practical execution quality",
+        image: "pattern:network",
+        imageAlt: "Technical graphic: knowledge transfer from trainer to team",
       },
       {
         slug: "curricula-technical-standards",
@@ -174,8 +175,8 @@ const en: Dictionary = {
         summary: "Development of training modules, curricula, standard operating procedures, examination formats and qualification frameworks.",
         task: "Preparing content that is technically sound, accessible and practically applicable in the given environment.",
         benefit: "Documented standards that safeguard quality even without constant on-site support.",
-        image: "/images/craft/kitchen-counter-detail.jpg",
-        imageAlt: "Oak worktop detail as an example of documented execution standards",
+        image: "pattern:document",
+        imageAlt: "Technical graphic: curriculum and standards documentation",
       },
       {
         slug: "cad-cam-cnc",
@@ -459,6 +460,7 @@ const en: Dictionary = {
   legal: {
     imprint: { title: "Legal Notice" },
     privacy: { title: "Privacy Policy" },
+    aiDisclosure: { title: "AI Disclosure" },
   },
   notFound: {
     title: "Page not found",

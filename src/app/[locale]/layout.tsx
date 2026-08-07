@@ -70,6 +70,8 @@ export default async function LocaleLayout({
     areaServed: ["Germany", "Rwanda"],
     address: {
       "@type": "PostalAddress",
+      streetAddress: "Hugo-Laue-Straße 1",
+      postalCode: "83024",
       addressLocality: "Rosenheim",
       addressCountry: "DE",
     },

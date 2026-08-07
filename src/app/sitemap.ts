@@ -2,7 +2,17 @@ import type { MetadataRoute } from "next";
 import { locales, getDictionary } from "@/content";
 import { siteUrl } from "@/lib/site";
 
-const staticPaths = ["", "/services", "/projects", "/about", "/publications", "/contact", "/imprint", "/privacy"];
+const staticPaths = [
+  "",
+  "/services",
+  "/projects",
+  "/about",
+  "/publications",
+  "/contact",
+  "/imprint",
+  "/privacy",
+  "/ai-disclosure",
+];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const entries: MetadataRoute.Sitemap = [];

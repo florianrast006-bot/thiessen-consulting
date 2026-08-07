@@ -15,7 +15,7 @@ interface ServiceCardProps {
 
 export default function ServiceCard({ service, locale, taskLabel, benefitLabel, ctaLabel, index }: ServiceCardProps) {
   const isPattern = service.image.startsWith("pattern:");
-  const patternVariant = service.image.replace("pattern:", "") as "flow" | "grid" | "document";
+  const patternVariant = service.image.replace("pattern:", "") as "flow" | "grid" | "document" | "network";
 
   return (
     <Reveal delay={(index % 3) * 0.08} className="h-full">

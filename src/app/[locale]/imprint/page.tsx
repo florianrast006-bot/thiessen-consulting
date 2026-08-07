@@ -40,7 +40,11 @@ export default async function ImprintPage({ params }: { params: Promise<{ locale
                 <br />
                 Thiessen Consulting
                 <br />
-                Rosenheim, Deutschland
+                Hugo-Laue-Straße 1
+                <br />
+                83024 Rosenheim
+                <br />
+                Deutschland
               </p>
 
               <h2>Kontakt</h2>
@@ -52,7 +56,11 @@ export default async function ImprintPage({ params }: { params: Promise<{ locale
               <p>
                 Kilian Thiessen
                 <br />
-                Rosenheim, Deutschland
+                Hugo-Laue-Straße 1
+                <br />
+                83024 Rosenheim
+                <br />
+                Deutschland
               </p>
 
               <h2>Verbraucherstreitbeilegung / Universalschlichtungsstelle</h2>
@@ -90,7 +98,11 @@ export default async function ImprintPage({ params }: { params: Promise<{ locale
                 <br />
                 Thiessen Consulting
                 <br />
-                Rosenheim, Germany
+                Hugo-Laue-Straße 1
+                <br />
+                83024 Rosenheim
+                <br />
+                Germany
               </p>
 
               <h2>Contact</h2>
@@ -102,7 +114,11 @@ export default async function ImprintPage({ params }: { params: Promise<{ locale
               <p>
                 Kilian Thiessen
                 <br />
-                Rosenheim, Germany
+                Hugo-Laue-Straße 1
+                <br />
+                83024 Rosenheim
+                <br />
+                Germany
               </p>
 
               <h2>Consumer dispute resolution</h2>

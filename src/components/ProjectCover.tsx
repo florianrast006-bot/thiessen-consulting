@@ -4,11 +4,11 @@ interface LocationMeta {
 }
 
 const LOCATIONS: Record<string, LocationMeta> = {
-  "pattern:coordinates-rwanda": { label: "Rwanda", coordinates: "1.94° S 30.06° E" },
-  "pattern:coordinates-kigali": { label: "Kigali", coordinates: "1.95° S 30.06° E" },
-  "pattern:coordinates-kigali-2": { label: "Kigali", coordinates: "1.95° S 30.06° E" },
-  "pattern:coordinates-rubengera": { label: "Rubengera", coordinates: "2.10° S 29.38° E" },
-  "pattern:coordinates-rubengera-2": { label: "Rubengera", coordinates: "2.10° S 29.38° E" },
+  "pattern:coordinates-rwanda": { label: "Rwanda", coordinates: "2.00° S 30.00° E" },
+  "pattern:coordinates-kigali": { label: "Kigali", coordinates: "1.94° S 30.06° E" },
+  "pattern:coordinates-kigali-2": { label: "Kigali", coordinates: "1.94° S 30.06° E" },
+  "pattern:coordinates-rubengera": { label: "Rubengera", coordinates: "2.05° S 29.41° E" },
+  "pattern:coordinates-rubengera-2": { label: "Rubengera", coordinates: "2.05° S 29.41° E" },
   "pattern:coordinates-berlin": { label: "Berlin", coordinates: "52.52° N 13.41° E" },
 };
 

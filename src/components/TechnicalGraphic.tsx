@@ -1,5 +1,5 @@
 interface TechnicalGraphicProps {
-  variant: "flow" | "grid" | "document";
+  variant: "flow" | "grid" | "document" | "network";
   className?: string;
 }
 
@@ -58,6 +58,21 @@ export default function TechnicalGraphic({ variant, className = "" }: TechnicalG
             <line x1="110" y1="140" x2="170" y2="140" />
             <line x1="110" y1="155" x2="155" y2="155" />
             <circle cx="70" cy="180" r="3" />
+          </g>
+        )}
+        {variant === "network" && (
+          <g>
+            <circle cx="120" cy="70" r="12" />
+            <circle cx="50" cy="150" r="8" />
+            <circle cx="120" cy="170" r="8" />
+            <circle cx="190" cy="150" r="8" />
+            <circle cx="150" cy="40" r="6" />
+            <circle cx="90" cy="40" r="6" />
+            <path d="M120 82 L50 150 M120 82 L120 170 M120 82 L190 150 M120 58 L150 40 M120 58 L90 40" />
+            <circle cx="120" cy="70" r="3" fill="currentColor" stroke="none" />
+            <circle cx="50" cy="150" r="2" fill="currentColor" stroke="none" />
+            <circle cx="120" cy="170" r="2" fill="currentColor" stroke="none" />
+            <circle cx="190" cy="150" r="2" fill="currentColor" stroke="none" />
           </g>
         )}
       </svg>

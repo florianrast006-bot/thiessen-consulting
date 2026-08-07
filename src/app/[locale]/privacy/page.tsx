@@ -40,7 +40,7 @@ export default async function PrivacyPage({ params }: { params: Promise<{ locale
                 <br />
                 Kilian Thiessen, Thiessen Consulting
                 <br />
-                Rosenheim, Deutschland
+                Hugo-Laue-Straße 1, 83024 Rosenheim, Deutschland
                 <br />
                 E-Mail: <a href={`mailto:${contactEmail}`}>{contactEmail}</a>
               </p>
@@ -115,7 +115,7 @@ export default async function PrivacyPage({ params }: { params: Promise<{ locale
                 <br />
                 Kilian Thiessen, Thiessen Consulting
                 <br />
-                Rosenheim, Germany
+                Hugo-Laue-Straße 1, 83024 Rosenheim, Germany
                 <br />
                 Email: <a href={`mailto:${contactEmail}`}>{contactEmail}</a>
               </p>

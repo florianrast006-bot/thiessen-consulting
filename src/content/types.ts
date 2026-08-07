@@ -228,6 +228,7 @@ export interface Dictionary {
   legal: {
     imprint: { title: string };
     privacy: { title: string };
+    aiDisclosure: { title: string };
   };
   notFound: {
     title: string;
