@@ -4,6 +4,7 @@ import { isLocale, getDictionary } from "@/content";
 import type { Locale } from "@/content/types";
 import PageHero from "@/components/PageHero";
 import { contactEmail } from "@/lib/site";
+import { pageMetadata } from "@/lib/seo";
 
 export async function generateMetadata({
   params,
@@ -13,7 +14,10 @@ export async function generateMetadata({
   const { locale } = await params;
   if (!isLocale(locale)) return {};
   const dict = getDictionary(locale as Locale);
-  return { title: dict.legal.privacy.title, robots: { index: true, follow: true } };
+  return {
+    ...pageMetadata({ locale: locale as Locale, path: "/privacy", title: dict.legal.privacy.title }),
+    robots: { index: true, follow: true },
+  };
 }
 
 export default async function PrivacyPage({ params }: { params: Promise<{ locale: string }> }) {
@@ -69,10 +73,12 @@ export default async function PrivacyPage({ params }: { params: Promise<{ locale
 
               <h2>4. Kontaktformular</h2>
               <p>
-                Wenn Sie uns über das Kontaktformular Anfragen zukommen lassen, werden Ihre Angaben aus dem
-                Anfrageformular einschließlich der von Ihnen dort angegebenen Kontaktdaten zwecks Bearbeitung der
-                Anfrage und für den Fall von Anschlussfragen bei uns gespeichert. Diese Daten geben wir nicht ohne
-                Ihre Einwilligung weiter. Rechtsgrundlage für die Verarbeitung ist Art. 6 Abs. 1 lit. b DSGVO,
+                Das Kontaktformular übermittelt Ihre Angaben nicht an einen Server. Beim Absenden öffnet sich
+                stattdessen das auf Ihrem Gerät eingerichtete E-Mail-Programm mit einer vorausgefüllten E-Mail an
+                uns; wir erhalten Ihre Angaben erst, wenn Sie diese E-Mail dort tatsächlich versenden. Die auf
+                diesem Weg übermittelten Daten verarbeiten wir im Rahmen der gewöhnlichen E-Mail-Kommunikation
+                zwecks Bearbeitung Ihrer Anfrage und für den Fall von Anschlussfragen. Diese Daten geben wir nicht
+                ohne Ihre Einwilligung weiter. Rechtsgrundlage für die Verarbeitung ist Art. 6 Abs. 1 lit. b DSGVO,
                 sofern Ihre Anfrage der Anbahnung eines Vertrags dient, andernfalls Art. 6 Abs. 1 lit. f DSGVO
                 (berechtigtes Interesse an der Beantwortung von Anfragen). Die Daten werden gelöscht, sobald sie
                 für die Erreichung des Zwecks ihrer Erhebung nicht mehr erforderlich sind.
@@ -142,12 +148,14 @@ export default async function PrivacyPage({ params }: { params: Promise<{ locale
 
               <h2>4. Contact form</h2>
               <p>
-                If you send us enquiries via the contact form, your details from the enquiry form, including the
-                contact data you provide, are stored for the purpose of processing the enquiry and in case of
-                follow-up questions. We do not share this data without your consent. The legal basis is Art. 6
-                (1)(b) GDPR where your enquiry relates to entering into a contract, otherwise Art. 6 (1)(f) GDPR
-                (legitimate interest in responding to enquiries). Data is deleted once it is no longer required for
-                the purpose for which it was collected.
+                The contact form does not transmit your details to a server. When you submit it, your device&apos;s
+                configured email application opens instead, with a pre-filled email addressed to us; we only
+                receive your details once you actually send that email from there. Data transmitted this way is
+                then processed as part of ordinary email correspondence for the purpose of handling your enquiry
+                and any follow-up questions. We do not share this data without your consent. The legal basis is
+                Art. 6 (1)(b) GDPR where your enquiry relates to entering into a contract, otherwise Art. 6 (1)(f)
+                GDPR (legitimate interest in responding to enquiries). Data is deleted once it is no longer
+                required for the purpose for which it was collected.
               </p>
 
               <h2>5. Cookies and third-party services</h2>

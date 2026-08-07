@@ -5,6 +5,7 @@ import { locales, isLocale, getDictionary } from "@/content";
 import type { Locale } from "@/content/types";
 import ProjectCover from "@/components/ProjectCover";
 import Reveal from "@/components/Reveal";
+import { pageMetadata } from "@/lib/seo";
 
 export function generateStaticParams() {
   const params: { locale: string; slug: string }[] = [];
@@ -30,12 +31,21 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale, slug } = await params;
   if (!isLocale(locale)) return {};
-  const { project } = findProject(locale as Locale, slug);
+  const l = locale as Locale;
+  const { dict, project } = findProject(l, slug);
   if (!project) return {};
-  return {
+
+  const otherLocale: Locale = l === "de" ? "en" : "de";
+  const projectIndex = dict.projects.items.findIndex((p) => p.slug === slug);
+  const alternateSlug = getDictionary(otherLocale).projects.items[projectIndex]?.slug ?? slug;
+
+  return pageMetadata({
+    locale: l,
+    path: `/projects/${slug}`,
+    alternatePath: `/projects/${alternateSlug}`,
     title: project.title,
     description: project.summary,
-  };
+  });
 }
 
 export default async function ProjectDetailPage({
@@ -55,7 +65,7 @@ export default async function ProjectDetailPage({
     <article>
       <section className="relative overflow-hidden border-b border-line">
         <div className="relative aspect-[21/9] w-full">
-          <ProjectCover variant={project.coverImage.src} className="h-full w-full" />
+          <ProjectCover variant={project.coverImage.src} className="h-full w-full" alt={project.coverImage.alt} />
         </div>
       </section>
 

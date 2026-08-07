@@ -5,6 +5,7 @@ import type { Locale } from "@/content/types";
 import PageHero from "@/components/PageHero";
 import ContactForm from "@/components/ContactForm";
 import Reveal from "@/components/Reveal";
+import { pageMetadata } from "@/lib/seo";
 
 export async function generateMetadata({
   params,
@@ -14,10 +15,12 @@ export async function generateMetadata({
   const { locale } = await params;
   if (!isLocale(locale)) return {};
   const dict = getDictionary(locale as Locale);
-  return {
+  return pageMetadata({
+    locale: locale as Locale,
+    path: "/contact",
     title: dict.contact.hero.title,
     description: dict.contact.hero.subtitle,
-  };
+  });
 }
 
 export default async function ContactPage({ params }: { params: Promise<{ locale: string }> }) {

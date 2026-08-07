@@ -4,6 +4,7 @@ import { isLocale, getDictionary } from "@/content";
 import type { Locale } from "@/content/types";
 import PageHero from "@/components/PageHero";
 import { contactEmail } from "@/lib/site";
+import { pageMetadata } from "@/lib/seo";
 
 export async function generateMetadata({
   params,
@@ -13,7 +14,10 @@ export async function generateMetadata({
   const { locale } = await params;
   if (!isLocale(locale)) return {};
   const dict = getDictionary(locale as Locale);
-  return { title: dict.legal.imprint.title, robots: { index: true, follow: true } };
+  return {
+    ...pageMetadata({ locale: locale as Locale, path: "/imprint", title: dict.legal.imprint.title }),
+    robots: { index: true, follow: true },
+  };
 }
 
 export default async function ImprintPage({ params }: { params: Promise<{ locale: string }> }) {
@@ -71,8 +75,8 @@ export default async function ImprintPage({ params }: { params: Promise<{ locale
 
               <h2>Haftung für Inhalte</h2>
               <p>
-                Als Diensteanbieter sind wir gemäß § 7 Abs. 1 TMG für eigene Inhalte auf diesen Seiten nach den
-                allgemeinen Gesetzen verantwortlich. Nach §§ 8 bis 10 TMG sind wir als Diensteanbieter jedoch nicht
+                Als Diensteanbieter sind wir gemäß § 7 Abs. 1 DDG für eigene Inhalte auf diesen Seiten nach den
+                allgemeinen Gesetzen verantwortlich. Nach §§ 8 bis 10 DDG sind wir als Diensteanbieter jedoch nicht
                 verpflichtet, übermittelte oder gespeicherte fremde Informationen zu überwachen oder nach Umständen
                 zu forschen, die auf eine rechtswidrige Tätigkeit hinweisen.
               </p>
@@ -130,7 +134,7 @@ export default async function ImprintPage({ params }: { params: Promise<{ locale
               <h2>Liability for content</h2>
               <p>
                 As a service provider, we are responsible for our own content on these pages under general law in
-                accordance with § 7 (1) TMG. However, under §§ 8 to 10 TMG we are not obliged to monitor
+                accordance with § 7 (1) DDG. However, under §§ 8 to 10 DDG we are not obliged to monitor
                 transmitted or stored third-party information.
               </p>
 

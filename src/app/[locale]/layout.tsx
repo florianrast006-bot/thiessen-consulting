@@ -5,6 +5,7 @@ import type { Locale } from "@/content/types";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { siteUrl, contactEmail } from "@/lib/site";
+import { pageMetadata } from "@/lib/seo";
 
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
@@ -20,28 +21,13 @@ export async function generateMetadata({
   const dict = getDictionary(locale);
 
   return {
+    ...pageMetadata({
+      locale,
+      path: "",
+      title: dict.home.hero.title,
+      description: dict.meta.defaultDescription,
+    }),
     title: { default: dict.home.hero.title, template: dict.meta.titleTemplate },
-    description: dict.meta.defaultDescription,
-    alternates: {
-      canonical: `${siteUrl}/${locale}`,
-      languages: {
-        de: `${siteUrl}/de`,
-        en: `${siteUrl}/en`,
-      },
-    },
-    openGraph: {
-      title: dict.meta.siteName,
-      description: dict.meta.defaultDescription,
-      url: `${siteUrl}/${locale}`,
-      siteName: dict.meta.siteName,
-      locale: locale === "de" ? "de_DE" : "en_US",
-      type: "website",
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: dict.meta.siteName,
-      description: dict.meta.defaultDescription,
-    },
   };
 }
 

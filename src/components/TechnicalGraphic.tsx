@@ -1,11 +1,14 @@
 interface TechnicalGraphicProps {
   variant: "flow" | "grid" | "document" | "network";
   className?: string;
+  label?: string;
 }
 
-export default function TechnicalGraphic({ variant, className = "" }: TechnicalGraphicProps) {
+export default function TechnicalGraphic({ variant, className = "", label }: TechnicalGraphicProps) {
   return (
     <div
+      role={label ? "img" : undefined}
+      aria-label={label}
       className={`relative flex h-full w-full items-center justify-center overflow-hidden bg-primary-700 bg-primary ${className}`}
     >
       <div className="absolute inset-0 bg-technical-grid-dark opacity-70" />

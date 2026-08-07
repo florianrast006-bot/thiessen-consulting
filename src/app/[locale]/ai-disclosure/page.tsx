@@ -4,6 +4,7 @@ import { isLocale, getDictionary } from "@/content";
 import type { Locale } from "@/content/types";
 import PageHero from "@/components/PageHero";
 import { contactEmail } from "@/lib/site";
+import { pageMetadata } from "@/lib/seo";
 
 export async function generateMetadata({
   params,
@@ -13,7 +14,10 @@ export async function generateMetadata({
   const { locale } = await params;
   if (!isLocale(locale)) return {};
   const dict = getDictionary(locale as Locale);
-  return { title: dict.legal.aiDisclosure.title, robots: { index: true, follow: true } };
+  return {
+    ...pageMetadata({ locale: locale as Locale, path: "/ai-disclosure", title: dict.legal.aiDisclosure.title }),
+    robots: { index: true, follow: true },
+  };
 }
 
 export default async function AiDisclosurePage({ params }: { params: Promise<{ locale: string }> }) {

@@ -5,6 +5,7 @@ import type { Locale } from "@/content/types";
 import PageHero from "@/components/PageHero";
 import CompassRose from "@/components/CompassRose";
 import Reveal from "@/components/Reveal";
+import { pageMetadata } from "@/lib/seo";
 
 export async function generateMetadata({
   params,
@@ -14,10 +15,12 @@ export async function generateMetadata({
   const { locale } = await params;
   if (!isLocale(locale)) return {};
   const dict = getDictionary(locale as Locale);
-  return {
+  return pageMetadata({
+    locale: locale as Locale,
+    path: "/publications",
     title: dict.publications.hero.title,
     description: dict.publications.workbook.description,
-  };
+  });
 }
 
 export default async function PublicationsPage({ params }: { params: Promise<{ locale: string }> }) {

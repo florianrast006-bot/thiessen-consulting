@@ -16,14 +16,19 @@ interface ProjectCoverProps {
   variant: string;
   index?: number;
   className?: string;
+  alt?: string;
 }
 
-export default function ProjectCover({ variant, index = 0, className = "" }: ProjectCoverProps) {
+export default function ProjectCover({ variant, index = 0, className = "", alt }: ProjectCoverProps) {
   const meta = LOCATIONS[variant] ?? { label: "Standort", coordinates: "—" };
   const rotation = (index * 37) % 360;
 
   return (
-    <div className={`relative flex h-full w-full items-center justify-center overflow-hidden bg-primary-800 ${className}`}>
+    <div
+      role={alt ? "img" : undefined}
+      aria-label={alt}
+      className={`relative flex h-full w-full items-center justify-center overflow-hidden bg-primary-800 ${className}`}
+    >
       <div className="absolute inset-0 bg-primary-800" />
       <div className="absolute inset-0 bg-technical-grid-dark opacity-60" />
       <svg viewBox="0 0 200 200" className="relative h-3/5 w-3/5 text-sand-100/80" fill="none" stroke="currentColor" strokeWidth="0.75">

@@ -3,6 +3,7 @@ import { isLocale, getDictionary, defaultLocale } from "@/content";
 
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
+export const alt = "Thiessen Consulting — technische Beratung für Holztechnik und Qualifizierung";
 
 export default async function OpengraphImage({ params }: { params: { locale: string } }) {
   const locale = isLocale(params.locale) ? params.locale : defaultLocale;

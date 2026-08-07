@@ -8,9 +8,11 @@ import type { CraftImage } from "@/content/types";
 interface CraftGalleryProps {
   images: CraftImage[];
   closeLabel: string;
+  prevLabel: string;
+  nextLabel: string;
 }
 
-export default function CraftGallery({ images, closeLabel }: CraftGalleryProps) {
+export default function CraftGallery({ images, closeLabel, prevLabel, nextLabel }: CraftGalleryProps) {
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
 
   const close = useCallback(() => setActiveIndex(null), []);
@@ -73,7 +75,7 @@ export default function CraftGallery({ images, closeLabel }: CraftGalleryProps) 
           <button
             type="button"
             onClick={prev}
-            aria-label="Vorheriges Bild"
+            aria-label={prevLabel}
             className="absolute left-4 top-1/2 hidden h-11 w-11 -translate-y-1/2 items-center justify-center border border-sand-100/30 text-sand-100 transition-colors hover:border-copper hover:text-copper-light sm:flex"
           >
             ←
@@ -81,7 +83,7 @@ export default function CraftGallery({ images, closeLabel }: CraftGalleryProps) 
           <button
             type="button"
             onClick={next}
-            aria-label="Nächstes Bild"
+            aria-label={nextLabel}
             className="absolute right-4 top-1/2 hidden h-11 w-11 -translate-y-1/2 items-center justify-center border border-sand-100/30 text-sand-100 transition-colors hover:border-copper hover:text-copper-light sm:flex"
           >
             →

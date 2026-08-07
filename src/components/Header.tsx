@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import Logo from "./Logo";
+import { getDictionary } from "@/content";
 import type { Dictionary, Locale } from "@/content/types";
 
 interface HeaderProps {
@@ -29,7 +30,21 @@ export default function Header({ dict, locale }: HeaderProps) {
 
   const restPath = pathname.replace(/^\/(de|en)/, "") || "/";
   const alternateLocale: Locale = locale === "de" ? "en" : "de";
-  const alternateHref = `/${alternateLocale}${restPath === "/" ? "" : restPath}`;
+
+  const projectMatch = restPath.match(/^\/projects\/([^/]+)$/);
+  let alternateRestPath = restPath;
+  if (projectMatch) {
+    const currentSlug = projectMatch[1];
+    const currentIndex = dict.projects.items.findIndex((p) => p.slug === currentSlug);
+    if (currentIndex !== -1) {
+      const alternateProject = getDictionary(alternateLocale).projects.items[currentIndex];
+      if (alternateProject) {
+        alternateRestPath = `/projects/${alternateProject.slug}`;
+      }
+    }
+  }
+
+  const alternateHref = `/${alternateLocale}${alternateRestPath === "/" ? "" : alternateRestPath}`;
 
   const isActive = (href: string) => {
     const target = `/${locale}${href === "/" ? "" : href}`;
@@ -45,7 +60,7 @@ export default function Header({ dict, locale }: HeaderProps) {
       <div className="container-page flex h-20 items-center justify-between">
         <Logo locale={locale} />
 
-        <nav className="hidden items-center gap-8 lg:flex" aria-label="Hauptnavigation">
+        <nav className="hidden items-center gap-8 lg:flex" aria-label={locale === "de" ? "Hauptnavigation" : "Main navigation"}>
           {dict.nav.links.map((link) => (
             <Link
               key={link.href}
@@ -76,7 +91,9 @@ export default function Header({ dict, locale }: HeaderProps) {
           type="button"
           onClick={() => setOpen((v) => !v)}
           className="flex h-10 w-10 items-center justify-center border border-line text-ink lg:hidden"
-          aria-label={open ? "Menü schließen" : "Menü öffnen"}
+          aria-label={
+            locale === "de" ? (open ? "Menü schließen" : "Menü öffnen") : open ? "Close menu" : "Open menu"
+          }
           aria-expanded={open}
         >
           <span className="relative block h-3.5 w-5">
@@ -96,7 +113,7 @@ export default function Header({ dict, locale }: HeaderProps) {
 
       {open && (
         <div className="border-t border-line bg-sand-100 lg:hidden">
-          <nav className="container-page flex flex-col gap-1 py-4" aria-label="Mobile Navigation">
+          <nav className="container-page flex flex-col gap-1 py-4" aria-label={locale === "de" ? "Mobile Navigation" : "Mobile navigation"}>
             {dict.nav.links.map((link) => (
               <Link
                 key={link.href}

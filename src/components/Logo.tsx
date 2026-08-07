@@ -14,7 +14,7 @@ export default function Logo({ locale, variant = "light" }: LogoProps) {
     <Link
       href={`/${locale}`}
       className="group flex items-center gap-3"
-      aria-label="Thiessen Consulting — Startseite"
+      aria-label={locale === "de" ? "Thiessen Consulting — Startseite" : "Thiessen Consulting — Homepage"}
     >
       <span
         className={`relative flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full ${

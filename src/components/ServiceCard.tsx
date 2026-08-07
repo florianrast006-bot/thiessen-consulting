@@ -22,7 +22,7 @@ export default function ServiceCard({ service, locale, taskLabel, benefitLabel, 
       <article id={service.slug} className="card group flex h-full scroll-mt-24 flex-col overflow-hidden">
         <div className="relative aspect-[16/10] w-full overflow-hidden">
           {isPattern ? (
-            <TechnicalGraphic variant={patternVariant} className="h-full w-full" />
+            <TechnicalGraphic variant={patternVariant} className="h-full w-full" label={service.imageAlt} />
           ) : (
             <Image
               src={service.image}
@@ -35,7 +35,7 @@ export default function ServiceCard({ service, locale, taskLabel, benefitLabel, 
         </div>
         <div className="flex flex-1 flex-col p-6">
           <span className="font-mono text-xs text-copper-dark">{String(index + 1).padStart(2, "0")}</span>
-          <h3 className="mt-2 font-display text-xl font-medium text-ink">{service.title}</h3>
+          <h2 className="mt-2 font-display text-xl font-medium text-ink">{service.title}</h2>
           <p className="mt-3 text-sm leading-relaxed text-ink-muted">{service.summary}</p>
 
           <div className="mt-5 space-y-3 border-t border-line pt-4 text-sm">

@@ -7,6 +7,7 @@ import Timeline from "@/components/Timeline";
 import CraftGallery from "@/components/CraftGallery";
 import SectionHeading from "@/components/SectionHeading";
 import Reveal from "@/components/Reveal";
+import { pageMetadata } from "@/lib/seo";
 
 export async function generateMetadata({
   params,
@@ -16,10 +17,12 @@ export async function generateMetadata({
   const { locale } = await params;
   if (!isLocale(locale)) return {};
   const dict = getDictionary(locale as Locale);
-  return {
+  return pageMetadata({
+    locale: locale as Locale,
+    path: "/about",
     title: dict.about.hero.title,
     description: dict.about.hero.subtitle,
-  };
+  });
 }
 
 export default async function AboutPage({ params }: { params: Promise<{ locale: string }> }) {
@@ -27,6 +30,8 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
   if (!isLocale(locale)) notFound();
   const dict = getDictionary(locale as Locale);
   const closeLabel = locale === "de" ? "Schließen" : "Close";
+  const prevLabel = locale === "de" ? "Vorheriges Bild" : "Previous image";
+  const nextLabel = locale === "de" ? "Nächstes Bild" : "Next image";
 
   return (
     <>
@@ -70,7 +75,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
           </div>
 
           <div>
-            <p className="eyebrow mb-8">{dict.about.timelineTitle}</p>
+            <h2 className="eyebrow mb-8">{dict.about.timelineTitle}</h2>
             <Timeline items={dict.about.timeline} />
           </div>
         </div>
@@ -80,7 +85,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
         <div className="container-page">
           <SectionHeading title={dict.about.craftTitle} subtitle={dict.about.craftSubtitle} />
           <div className="mt-12">
-            <CraftGallery images={dict.about.craftImages} closeLabel={closeLabel} />
+            <CraftGallery images={dict.about.craftImages} closeLabel={closeLabel} prevLabel={prevLabel} nextLabel={nextLabel} />
           </div>
         </div>
       </section>
