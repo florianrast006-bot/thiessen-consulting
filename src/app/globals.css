@@ -1,0 +1,91 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-sand-100 text-ink antialiased;
+    font-feature-settings: "ss01" on, "cv01" on;
+  }
+
+  ::selection {
+    @apply bg-primary/20 text-primary-dark;
+  }
+
+  :focus-visible {
+    outline: 2px solid theme("colors.copper.DEFAULT");
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  h1, h2, h3, h4 {
+    @apply text-balance;
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply container;
+  }
+
+  .eyebrow {
+    @apply font-mono text-xs uppercase tracking-[0.18em] text-copper-dark;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-sm px-6 py-3 text-sm font-medium tracking-wide transition-colors duration-200 focus-visible:outline-2;
+  }
+
+  .btn-primary {
+    @apply btn bg-primary text-sand-50 hover:bg-primary-dark;
+  }
+
+  .btn-secondary {
+    @apply btn border border-ink/20 text-ink hover:border-primary hover:text-primary bg-transparent;
+  }
+
+  .btn-on-dark {
+    @apply btn border border-sand-100/30 text-sand-50 hover:border-copper hover:text-copper-light;
+  }
+
+  .section {
+    @apply py-20 md:py-28;
+  }
+
+  .card {
+    @apply border border-line bg-white/70 backdrop-blur-[2px];
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .bg-technical-grid {
+    background-image:
+      linear-gradient(to right, rgba(31, 61, 46, 0.07) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(31, 61, 46, 0.07) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+
+  .bg-technical-grid-dark {
+    background-image:
+      linear-gradient(to right, rgba(250, 246, 238, 0.08) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(250, 246, 238, 0.08) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
