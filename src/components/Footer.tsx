@@ -64,7 +64,9 @@ export default function Footer({ dict, locale }: FooterProps) {
           <p>
             © {year} {dict.footer.rights}
           </p>
-          <p className="font-mono uppercase tracking-[0.14em]">Rosenheim, Germany</p>
+          <p className="font-mono uppercase tracking-[0.14em]">
+            {locale === "de" ? "Rosenheim, Deutschland" : "Rosenheim, Germany"}
+          </p>
         </div>
       </div>
     </footer>
